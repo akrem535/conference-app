@@ -1,0 +1,32 @@
+<section class="conferences" id="conference-list">
+  <h2>Liste des conférences à venir</h2>
+
+  <input
+    type="text"
+    class="search"
+    placeholder="Rechercher une conférence par titre..."
+    [(ngModel)]="searchText" />
+
+  @if (filteredConferences.length > 0) {
+    @for (conf of filteredConferences; track conf.id) {
+      <article class="conference">
+        <h3>{{ conf.title | uppercase }}</h3>
+        <p>{{ conf.description }}</p>
+        <p>📅 {{ conf.date | date: 'dd/MM/yyyy' }}</p>
+        <p>📍 {{ conf.place }}</p>
+        <p>👥 {{ conf.nbParticipants }} / {{ conf.maxParticipants }}</p>
+        <button
+          (click)="register(conf)"
+          [ngClass]="{
+            'btn-green': conf.maxParticipants - conf.nbParticipants >= 10,
+            'btn-orange': conf.maxParticipants - conf.nbParticipants > 0 && conf.maxParticipants - conf.nbParticipants < 10,
+            'btn-red': conf.maxParticipants - conf.nbParticipants === 0
+          }">
+          S'inscrire
+        </button>
+      </article>
+    }
+  } @else {
+    <p class="empty">Aucune conférence trouvée.</p>
+  }
+</section>
