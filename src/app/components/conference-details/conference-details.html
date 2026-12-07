@@ -1,0 +1,19 @@
+@if (conference) {
+  <section class="details-card">
+    <div class="details-header">
+      <span class="details-icon">🎤</span>
+      <h2>{{ conference.title | uppercase }}</h2>
+    </div>
+    <p class="description">{{ conference.description }}</p>
+    <ul class="info-list">
+      <li>📅 <strong>Date :</strong> {{ conference.date | date: 'dd MMMM yyyy' : '' : 'fr' }}</li>
+      <li>📍 <strong>Lieu :</strong> {{ conference.place }}</li>
+      <li>👥 <strong>Participants :</strong> {{ conference.nbParticipants }} / {{ conference.maxParticipants }}</li>
+    </ul>
+  </section>
+} @else {
+  <section class="details-card empty-state">
+    <span class="details-icon">🖱️</span>
+    <p>Cliquez sur une conférence pour voir ses détails.</p>
+  </section>
+}

@@ -1,0 +1,10 @@
+<div class="page-layout">
+  <div class="column">
+    <app-conference-list
+      (conferenceSelected)="onConferenceSelected($event)" />
+  </div>
+  <div class="column">
+    <app-conference-details
+      [conference]="selectedConference" />
+  </div>
+</div>
